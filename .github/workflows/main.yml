@@ -44,8 +44,6 @@ jobs:
           $rawPassword += $charSet.Special | Get-Random -Count 4
           $password = -join ($rawPassword | Sort-Object { Get-Random })
 
-          Write-Output "::add-mask::$password"
-
           $securePass = ConvertTo-SecureString $password -AsPlainText -Force
           New-LocalUser -Name "RDP" -Password $securePass -AccountNeverExpires | Out-Null
           Add-LocalGroupMember -Group "Remote Desktop Users" -Member "RDP"
@@ -112,7 +110,7 @@ jobs:
           Write-Host "=== RDP SESSION READY ==="
           Write-Host "Host: $env:TAILSCALE_IP"
           Write-Host "User: $env:RDP_USER"
-          Write-Host "Password (masked in logs): $env:RDP_PASS"
+          Write-Host "Password: $env:RDP_PASS"
           Write-Host "========================="
 
           while ($true) {
